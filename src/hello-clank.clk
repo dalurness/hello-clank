@@ -1,0 +1,7 @@
+mod hello-clank
+
+pub hello : () -> <> Str =
+  "Hello, world!"
+
+test "hello returns the greeting" =
+  eq(hello(), "Hello, world!")
