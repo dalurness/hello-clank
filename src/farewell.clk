@@ -1,0 +1,11 @@
+mod farewell
+
+# Second source file — exercises the flat package namespace:
+# consumers see `hello` and `farewell` side by side, regardless
+# of which file defines them.
+
+pub farewell : (name: Str) -> <> Str =
+  "Goodbye, " ++ name ++ "!"
+
+test "farewell greets by name" =
+  eq(farewell("clank"), "Goodbye, clank!")

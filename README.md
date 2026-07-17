@@ -1,44 +1,44 @@
 # hello-clank
 
-A minimal public Clank library that exposes a single `hello` function.
+A minimal public Clank library. Exposes `hello` and `farewell` from two
+separate source files — one flat package namespace.
 
 ## Install
 
-Add to your `clank.pkg`:
-
+```bash
+clank pkg add github.com/dalurness/hello-clank          # track default branch
+clank pkg add github.com/dalurness/hello-clank@v0.2.0   # or pin a tag
 ```
-[deps]
-hello-clank = { github = "<owner>/hello-clank", version = ">=0.1.0" }
-```
-
-Then run `clank pkg resolve`.
 
 ## Usage
 
-```
-use hello-clank (hello)
+```clank
+use &hello-clank
 
 main : () -> <io> () =
-  print(hello())
+  print(hello-clank.hello())
 ```
 
-Output:
+Or import selectively / with an alias:
 
-```
-Hello, world!
+```clank
+use &hello-clank (hello, farewell)
+use &hello-clank as hc
 ```
 
 ## API
 
 ### `hello : () -> <> Str`
 
-Returns the string `"Hello, world!"`. Pure, no effects.
+Returns `"Hello, world!"`. Pure, no effects.
+
+### `farewell : (name: Str) -> <> Str`
+
+Returns `"Goodbye, <name>!"`. Pure, no effects.
 
 ## Development
 
 ```bash
-clank check src/hello-clank.clk   # type-check
 clank test src                    # run tests
 clank fmt src/hello-clank.clk     # format
 ```
-"# hello-clank" 

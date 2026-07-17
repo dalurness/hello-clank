@@ -1,2 +1,4 @@
 name = "hello-clank"
-version = "0.1.0"
+version = "0.2.0"
+description = "A minimal public Clank library for testing package installs"
+repository = "https://github.com/dalurness/hello-clank"
