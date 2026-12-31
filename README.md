@@ -6,8 +6,8 @@ separate source files — one flat package namespace.
 ## Install
 
 ```bash
-clank pkg add github.com/dalurness/hello-clank          # track default branch
-clank pkg add github.com/dalurness/hello-clank@v0.2.0   # or pin a tag
+clank pkg add github.com/dalurness/hello-clank          # newest release
+clank pkg add github.com/dalurness/hello-clank@1.1.0    # 1.1.0 or later 1.x
 ```
 
 ## Usage
